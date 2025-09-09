@@ -2,7 +2,7 @@
 
 This repository is a **basic proof of concept** for integrating a generic steering controller with ROS 2 controllers.
 
-It demonstrates how to set up a car-like robot using ROS 2 control, including configuration, launch files, and URDF integration.  
+It demonstrates how to set up a four wheeler demo 4WD and 4WS using ROS 2 control, including configuration, launch files, and URDF integration.  
 Most files are adapted directly from the official `ros2_control_demos` repository.
 
 ## Structure
