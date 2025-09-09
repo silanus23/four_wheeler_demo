@@ -1,16 +1,15 @@
-#ifndef CARLIKEBOT_BRINGUP__CAR_LIKE_KINEMATICS_HPP_
-#define CARLIKEBOT_BRINGUP__CAR_LIKE_KINEMATICS_HPP_
+#ifndef FOUR_WHEELER_BRINGUP__FOUR_WHEELER_KINEMATICS_HPP_
+#define FOUR_WHEELER_BRINGUP__FOUR_WHEELER_KINEMATICS_HPP_
 
 #include "generic_steering_controller/kinematic_model_base.hpp"
-//#include "carlikebot_bringup/carlikebot_bringup_parameters.hpp"
 
 #include <memory>
 #include <string>
 #include <vector>
 
-namespace carlikebot_bringup
+namespace four_wheeler_bringup
 {
-class CarLikeKinematics : public kinematic_model::KinematicModelBase
+class FourWheelerKinematics : public kinematic_model::KinematicModelBase
 {
 public:
   void configure(
@@ -36,20 +35,24 @@ private:
   double odom_x_ = 0.0;
   double odom_y_ = 0.0;
   double odom_heading_ = 0.0;
-  double measured_wheel_velocity_left = 0.0;
-  double measured_wheel_velocity_right = 0.0;
-  double measured_steering_angle_right = 0.0;
-  double measured_steering_angle_left = 0.0;
-  geometry_msgs::msg::Twist reference_twist_;
-  const double wheelbase_ = 0.325;
-  const double track_width_ = 0.260; // From base_width in URDF
-  const double wheel_radius_ = 0.05;
-  const double max_steering_angle_ = 0.4; // From joint limits in URDF
+  
+  double measured_wheel_velocity_front_left = 0.0;
+  double measured_wheel_velocity_front_right = 0.0;
+  double measured_steering_angle_front_left = 0.0;
+  double measured_steering_angle_front_right = 0.0;
+  double measured_wheel_velocity_rear_left = 0.0;
+  double measured_wheel_velocity_rear_right = 0.0;
+  double measured_steering_angle_rear_left = 0.0;
+  double measured_steering_angle_rear_right = 0.0;
 
-//  std::shared_ptr<generic_steering_controller_parameters::ParamListener> param_listener_;
-//  generic_steering_controller_parameters::Params params_;
+  const double wheelbase_ = 0.325;
+  const double track_width_ = 0.260;
+  const double wheel_radius_ = 0.05;
+  const double max_steering_angle_ = 0.4;
+  
+  geometry_msgs::msg::Twist reference_twist_;
 
 };
 
-}  // namespace carlikebot_bringup
+}  // namespace four_wheeler_bringup
 #endif

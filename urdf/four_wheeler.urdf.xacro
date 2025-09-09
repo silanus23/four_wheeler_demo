@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<!-- 4 Wheel Robot with front steering and rear drive -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="four_wheeler_robot">
+  <xacro:arg name="prefix" default="" />
+
+  <!-- Use the existing four_wheeler description from ros2_control_demo_description -->
+  <xacro:include filename="$(find four_wheeler_bringup)/urdf/carlikebot.materials.xacro"/>
+  <!-- Import Rviz colors -->
+  <xacro:include filename="$(find four_wheeler_bringup)/urdf/four_wheeler_description.urdf.xacro" />
+  <!-- Import four_wheeler ros2_control description -->
+  <xacro:include filename="$(find four_wheeler_bringup)/ros2_control/generic_control.ros2_control.xacro" />
+
+  <xacro:four_wheeler prefix="$(arg prefix)" />
+
+  <xacro:four_wheeler_ros2_control
+    name="four_wheeler" prefix="$(arg prefix)" />
+
+</robot>

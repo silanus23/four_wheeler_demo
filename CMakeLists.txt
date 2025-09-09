@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.8)
-project(carlikebot_bringup)
+project(four_wheeler_bringup)
 
 # Default to C++17
 if(NOT CMAKE_CXX_STANDARD)
@@ -23,16 +23,16 @@ find_package(tf2_geometry_msgs REQUIRED)
 
 # --- Build the Plugin Library ---
 add_library(
-  carlike_kinematics SHARED
-  src/car_like_kinematics.cpp
+  four_wheeler_kinematics SHARED
+  src/four_wheeler_kinematics.cpp
 )
 
-target_include_directories(carlike_kinematics PUBLIC
+target_include_directories(four_wheeler_kinematics PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
   $<INSTALL_INTERFACE:include>
 )
 
-target_link_libraries(carlike_kinematics PUBLIC
+target_link_libraries(four_wheeler_kinematics PUBLIC
   generic_steering_controller::generic_steering_controller
   pluginlib::pluginlib
   rclcpp::rclcpp
@@ -48,7 +48,7 @@ pluginlib_export_plugin_description_file(generic_steering_controller plugins.xml
 
 # --- Installation ---
 install(
-  TARGETS carlike_kinematics
+  TARGETS four_wheeler_kinematics
   EXPORT export_${PROJECT_NAME}
   ARCHIVE DESTINATION lib
   LIBRARY DESTINATION lib

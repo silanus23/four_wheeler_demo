@@ -1,0 +1,54 @@
+# In your controller_manager parameters:
+controller_manager:
+  ros__parameters:
+    update_rate: 100
+
+    four_wheeler_base_controller:
+      type: generic_steering_controller/GenericSteeringController
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+four_wheeler_base_controller:
+  ros__parameters:
+    plugin_name: "four_wheeler_bringup/FourWheelerKinematics"
+
+    traction_joints_names: [
+      "front_left_wheel_joint",
+      "front_right_wheel_joint",
+      "rear_left_wheel_joint",
+      "rear_right_wheel_joint"
+    ]
+    steering_joints_names: [
+      "front_left_steering_joint",
+      "front_right_steering_joint",
+      "rear_left_steering_joint",
+      "rear_right_steering_joint"
+    ]
+
+    wheelbase: 0.325
+    wheel_radius: 0.05
+    ref_timeout: 0.5
+    enable_odom_tf: true
+    odom_frame_id: "odom"
+    base_frame_id: "base_link"
+    open_loop: false
+    reduce_wheel_speed_until_steering_reached: false
+    position_feedback: true
+    base_width: 0.260
+    max_steering_angle: 0.7
+
+joint_state_broadcaster:
+  ros__parameters:
+    joint_interface_map_list:
+      - joints: [
+          "front_left_wheel_joint", "front_right_wheel_joint",
+          "rear_left_wheel_joint", "rear_right_wheel_joint"
+        ]
+        interfaces: [velocity, position]
+
+      - joints: [
+          "front_left_steering_joint", "front_right_steering_joint",
+          "rear_left_steering_joint", "rear_right_steering_joint"
+        ]
+        interfaces: [position]
